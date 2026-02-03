@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You Are Not Alone 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff6f9; /* fallback color */
+    }
+
+    .card {
+      position: relative;
+      background: url('background.jpg') center/cover no-repeat;
+      border-radius: 20px;
+      width: 92%;
+      max-width: 380px;
+      padding: 22px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      color: #fff; /* default text color on background */
+    }
+
+    /* Optional overlay for better contrast */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.35); /* dark overlay for contrast */
+      border-radius: 20px;
+      z-index: 0;
+    }
+
+    /* Place content above overlay */
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    p {
+      color: #f0f0f0;
+      font-size: 15px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes { background: #ffd1dc; color: #333; }
+    .no  { background: #cce5ff; color: #333; }
+
+    .hug {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .hug img {
+      width: 100%;
+      border-radius: 16px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    .text {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #fff;
+      opacity: 0;
+      animation: fadeText 2s forwards;
+    }
+
+    .verse {
+      margin-top: 10px;
+      font-style: italic;
+      color: #eee;
+      opacity: 0;
+      animation: fadeText 2s forwards;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeText {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Hey 🤍</h2>
+    <p>Are you feeling lonely right now?</p>
+
+    <button class="yes" onclick="showYes()">Yes 😔</button>
+    <button class="no" onclick="showNo()">No 🙂</button>
+
+    <div class="hug" id="hug">
+      <img id="hugImage" src="">
+      <div class="text" id="hugText"></div>
+      <div class="verse">
+        “The Lord is close to the brokenhearted.”  
+        <br>— Psalm 34:18 🕊️
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showYes() {
+      const hug = document.getElementById("hug");
+      const hugImage = document.getElementById("hugImage");
+      hug.style.display = "block";
+
+      hugImage.style.opacity = 0;
+      hugImage.src = "yes-hug.jpg"; // replace with your actual image for Yes
+      setTimeout(() => hugImage.style.opacity = 1, 50);
+
+      document.getElementById("hugText").innerHTML = `
+        “My child, I know you have been through a lot and have struggled
+        to forgive yourself. But remember, I am the Lord your God.
+        I have forgiven you. You are my son, and I love you.
+        I will never forsake you.<br><br>
+
+        Abide in me as I abide in you.
+        No human is perfect, and I do not expect you to be perfect either.
+        Be true to me, trust me with all your heart,
+        and seek me at all times.<br><br>
+
+        I will guide you and be with you always.
+        I love you, my son.”`;
+    }
+
+    function showNo() {
+      const hug = document.getElementById("hug");
+      const hugImage = document.getElementById("hugImage");
+      hug.style.display = "block";
+
+      hugImage.style.opacity = 0;
+      hugImage.src = "no-hug.jpg"; // replace with your actual image for No
+      setTimeout(() => hugImage.style.opacity = 1, 50);
+
+      document.getElementById("hugText").innerHTML = `
+        “I love you, my son,
+        my wonderful and beautiful creation.
+        I am always with you.”`;
+    }
+  </script>
+
+</body>
+</html>
